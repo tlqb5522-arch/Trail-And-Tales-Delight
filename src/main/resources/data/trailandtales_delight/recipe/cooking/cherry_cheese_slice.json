@@ -3,7 +3,7 @@
   "cookingtime": 100,
   "experience": 0.8,
   "ingredients": [
-    "trailandtales_delight:cheese_slice",
+    "#brewinandchewin:foods/cheese_wedge",
     "trailandtales_delight:cherry_petal",
     "minecraft:sugar"
   ],

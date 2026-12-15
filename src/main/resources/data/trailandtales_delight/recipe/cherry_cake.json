@@ -4,7 +4,7 @@
   "key": {
     "#": "minecraft:wheat",
     "c": "trailandtales_delight:cherry_petal",
-    "a": "trailandtales_delight:cheese_slice",
+    "a": "#brewinandchewin:foods/cheese_wedge",
     "x": "minecraft:sugar"
   },
   "pattern": [
