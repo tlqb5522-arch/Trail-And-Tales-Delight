@@ -1,11 +1,9 @@
 package show.tatd.mod.mixin;
 
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.recipe.Recipe;
-import net.minecraft.recipe.input.RecipeInput;
-import net.minecraft.screen.AbstractRecipeScreenHandler;
-import net.minecraft.screen.ScreenHandlerContext;
-import net.minecraft.screen.ScreenHandlerType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.MenuType;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,23 +13,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import show.tatd.mod.init.ModBlock;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu;
 
+// Giao diện Nồi nấu của FD vẫn mở được khi khối là Nồi nấu bằng gốm
 @Mixin(CookingPotMenu.class)
-public abstract class CookingPotMenuMixin extends AbstractRecipeScreenHandler<RecipeInput, Recipe<RecipeInput>> {
-
-    @Shadow(remap = false)
+public abstract class CookingPotMenuMixin extends AbstractContainerMenu {
+    @Shadow
     @Final
-    private ScreenHandlerContext canInteractWithCallable;
+    private ContainerLevelAccess canInteractWithCallable;
 
-    public CookingPotMenuMixin(ScreenHandlerType<?> pMenuType, int pContainerId) {
-        super(pMenuType, pContainerId);
+    protected CookingPotMenuMixin(MenuType<?> menuType, int containerId) {
+        super(menuType, containerId);
     }
 
-    @Shadow
-    public abstract boolean canUse(PlayerEntity playerIn);
-
-    @Inject(at = @At("HEAD"), method = "canUse", cancellable = true)
-    public void addBlock(PlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
-        if (canUse(canInteractWithCallable, player, ModBlock.POTTERY_COOKING_POT)) {
+    @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
+    private void tatd$stillValid(Player player, CallbackInfoReturnable<Boolean> cir) {
+        if (stillValid(canInteractWithCallable, player, ModBlock.POTTERY_COOKING_POT)) {
             cir.setReturnValue(true);
         }
     }

@@ -1,91 +1,83 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
   "pools": [
     {
-      "name": "pool1",
-      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "trailandtales_delight:lantern_fruits",
+        "state": {
+          "age": "3"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "trailandtales_delight:lantern_fruit"
         }
       ],
-      "conditions": [
+      "modifier": [
         {
-          "condition": "minecraft:block_state_property",
-          "block": "trailandtales_delight:lantern_fruits",
-          "properties": {
-            "age": "3"
-          }
-        }
-      ],
-      "functions": [
-        {
-          "function": "minecraft:set_count",
+          "type": "minecraft:set_count",
           "count": {
-            "min": 1.0,
-            "max": 2.0,
-            "type": "minecraft:uniform"
+            "type": "minecraft:uniform",
+            "max": 2,
+            "min": 1
           }
         },
         {
-          "function": "minecraft:apply_bonus",
+          "type": "minecraft:apply_bonus",
           "enchantment": "minecraft:fortune",
           "formula": "minecraft:uniform_bonus_count",
           "parameters": {
             "bonusMultiplier": 1
           }
         }
-      ]
+      ],
+      "rolls": 1
     },
     {
-      "name": "pool2",
-      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "trailandtales_delight:lantern_fruits",
+        "state": {
+          "ropelogged": "false"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "trailandtales_delight:lantern_fruit_seeds"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "trailandtales_delight:lantern_fruits",
-          "properties": {
-            "ropelogged": false
-          }
-        }
-      ]
+      "rolls": 1
     },
     {
-      "name": "pool3",
-      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_block",
+            "blocks": "trailandtales_delight:lantern_fruits",
+            "state": {
+              "age": "3"
+            }
+          },
+          {
+            "type": "minecraft:random_chance",
+            "chance": 0.05
+          }
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:random_chance",
-              "chance": 0.05
-            }
-          ],
           "name": "trailandtales_delight:golden_lantern_fruit"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "trailandtales_delight:lantern_fruits",
-          "properties": {
-            "age": "3"
-          }
-        }
-      ]
-    }
-  ],
-  "functions": [
-    {
-      "function": "minecraft:explosion_decay"
+      "rolls": 1
     }
   ]
 }

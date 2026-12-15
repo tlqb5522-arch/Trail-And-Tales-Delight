@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "trailandtales_delight:baked_torchflower_seeds"
-    },
-    {
-      "item": "trailandtales_delight:baked_pitcher_pod"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:potion"
-    }
+    "trailandtales_delight:baked_torchflower_seeds",
+    "trailandtales_delight:baked_pitcher_pod",
+    "minecraft:sugar",
+    "minecraft:potion"
   ],
   "recipe_book_tab": "drinks",
   "result": {

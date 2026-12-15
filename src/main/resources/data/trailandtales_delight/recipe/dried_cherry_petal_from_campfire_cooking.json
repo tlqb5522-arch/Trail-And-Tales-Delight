@@ -3,9 +3,7 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.35,
-  "ingredient": {
-    "item": "trailandtales_delight:cherry_petal"
-  },
+  "ingredient": "trailandtales_delight:cherry_petal",
   "result": {
     "count": 1,
     "id": "trailandtales_delight:dried_cherry_petal"

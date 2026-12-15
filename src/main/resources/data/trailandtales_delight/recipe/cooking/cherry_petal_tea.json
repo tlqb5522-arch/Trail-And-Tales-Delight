@@ -3,18 +3,10 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "trailandtales_delight:dried_cherry_petal"
-    },
-    {
-      "item": "trailandtales_delight:dried_cherry_petal"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:potion"
-    }
+    "trailandtales_delight:dried_cherry_petal",
+    "trailandtales_delight:dried_cherry_petal",
+    "minecraft:sugar",
+    "minecraft:potion"
   ],
   "recipe_book_tab": "drinks",
   "result": {

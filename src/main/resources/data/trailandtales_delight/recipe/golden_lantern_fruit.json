@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:gold_ingot"
-    },
-    "L": {
-      "item": "trailandtales_delight:lantern_fruit"
-    }
+    "#": "minecraft:gold_ingot",
+    "L": "trailandtales_delight:lantern_fruit"
   },
   "pattern": [
     "###",

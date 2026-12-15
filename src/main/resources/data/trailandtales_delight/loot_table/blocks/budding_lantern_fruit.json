@@ -1,20 +1,17 @@
 {
   "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
   "pools": [
     {
-      "name": "pool1",
-      "rolls": 1.0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "trailandtales_delight:lantern_fruit_seeds"
         }
-      ]
-    }
-  ],
-  "functions": [
-    {
-      "function": "minecraft:explosion_decay"
+      ],
+      "rolls": 1
     }
   ]
 }

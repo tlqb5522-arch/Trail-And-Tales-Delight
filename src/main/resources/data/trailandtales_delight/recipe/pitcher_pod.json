@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "trailandtales_delight:pitcher_plant"
-    }
+    "#": "trailandtales_delight:pitcher_plant"
   },
   "pattern": [
     "#"

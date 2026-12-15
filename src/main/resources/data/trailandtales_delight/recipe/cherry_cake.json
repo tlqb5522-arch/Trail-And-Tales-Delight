@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "minecraft:wheat"
-    },
-    "c": {
-      "item": "trailandtales_delight:cherry_petal"
-    },
-    "a": {
-      "item": "trailandtales_delight:cheese_slice"
-    },
-    "x": {
-      "item": "minecraft:sugar"
-    }
+    "#": "minecraft:wheat",
+    "c": "trailandtales_delight:cherry_petal",
+    "a": "trailandtales_delight:cheese_slice",
+    "x": "minecraft:sugar"
   },
   "pattern": [
     "###",

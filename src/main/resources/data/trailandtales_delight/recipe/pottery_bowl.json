@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "i": {
-      "item": "minecraft:brick"
-    }
+    "i": "minecraft:brick"
   },
   "pattern": [
     "i i",

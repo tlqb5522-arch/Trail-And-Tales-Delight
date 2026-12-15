@@ -3,15 +3,9 @@
   "cookingtime": 200,
   "experience": 1.0,
   "ingredients": [
-    {
-      "item": "minecraft:torchflower"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:potion"
-    }
+    "minecraft:torchflower",
+    "minecraft:sugar",
+    "minecraft:potion"
   ],
   "recipe_book_tab": "drinks",
   "result": {

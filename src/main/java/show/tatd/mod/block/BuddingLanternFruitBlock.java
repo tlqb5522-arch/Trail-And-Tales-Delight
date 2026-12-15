@@ -1,41 +1,34 @@
 package show.tatd.mod.block;
 
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.Fertilizable;
-import net.minecraft.item.ItemStack;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
-import net.minecraft.world.WorldView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.BonemealSource;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import show.tatd.mod.init.ModBlock;
 import show.tatd.mod.init.ModItem;
 import vectorwing.farmersdelight.common.block.BuddingBushBlock;
-import vectorwing.farmersdelight.common.registry.ModBlocks;
 
-
-public class BuddingLanternFruitBlock extends BuddingBushBlock implements Fertilizable {
-    public BuddingLanternFruitBlock(AbstractBlock.Settings properties) {
+// Mầm Quả đèn lồng: giống BuddingTomatoBlock của FD nhưng lớn thành dây Quả đèn lồng
+public class BuddingLanternFruitBlock extends BuddingBushBlock implements BonemealableBlock {
+    public BuddingLanternFruitBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
     @Override
-    public boolean canPlantOnTop(BlockState pState, BlockView pLevel, BlockPos pPos) {
-        return pState.getBlock().equals(ModBlocks.RICH_SOIL_FARMLAND.get()) || pState.getBlock().equals(Blocks.FARMLAND);
-    }
-
-    @Override
-    public BlockState getStateForNeighborUpdate(BlockState state, Direction facing, BlockState facingState, WorldAccess level, BlockPos currentPos, BlockPos facingPos) {
-        if (state.get(BuddingBushBlock.AGE) == 4) {
-            level.setBlockState(currentPos, ModBlock.LANTERN_FRUIT_CROP.getDefaultState(), 3);
+    public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        if (state.getValue(BuddingBushBlock.AGE) == 4) {
+            return ModBlock.LANTERN_FRUIT_CROP.defaultBlockState();
         }
-        return super.getStateForNeighborUpdate(state, facing, facingState, level, currentPos, facingPos);
+        return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 
     @Override
@@ -44,38 +37,38 @@ public class BuddingLanternFruitBlock extends BuddingBushBlock implements Fertil
     }
 
     @Override
-    public void growPastMaxAge(BlockState state, ServerWorld level, BlockPos pos, Random random) {
-        level.setBlockState(pos, ModBlock.LANTERN_FRUIT_CROP.getDefaultState());
+    public void growPastMaxAge(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        level.setBlockAndUpdate(pos, ModBlock.LANTERN_FRUIT_CROP.defaultBlockState());
     }
 
     @Override
-    public boolean isFertilizable(WorldView level, BlockPos pos, BlockState state) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
     @Override
-    public ItemStack getPickStack(WorldView level, BlockPos pos, BlockState state) {
-        return new ItemStack(ModItem.LANTERN_FRUIT_SEEDS);
-    }
-
-    @Override
-    public boolean canGrow(World level, Random random, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         return true;
     }
 
-    protected int getGrowthAmount(World level) {
-        return MathHelper.nextInt(level.random, 1, 4);
+    protected int getBonemealAgeIncrease(Level level) {
+        return Mth.nextInt(level.getRandom(), 1, 4);
     }
 
     @Override
-    public void grow(ServerWorld level, Random random, BlockPos pos, BlockState state) {
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
         int maxAge = getMaxAge();
-        int ageGrowth = Math.min(getAge(state) + getGrowthAmount(level), 7);
+        int ageGrowth = Math.min(getAge(state) + getBonemealAgeIncrease(level), 7);
         if (ageGrowth <= maxAge) {
-            level.setBlockState(pos, state.with(AGE, ageGrowth));
+            level.setBlockAndUpdate(pos, state.setValue(AGE, ageGrowth));
         } else {
             int remainingGrowth = ageGrowth - maxAge - 1;
-            level.setBlockState(pos, ModBlock.LANTERN_FRUIT_CROP.getDefaultState().with(LanternFruitVineBlock.VINE_AGE, remainingGrowth));
+            level.setBlockAndUpdate(pos, ModBlock.LANTERN_FRUIT_CROP.defaultBlockState().setValue(LanternFruitVineBlock.VINE_AGE, remainingGrowth));
         }
+    }
+
+    @Override
+    protected ItemLike getBaseSeedId() {
+        return ModItem.LANTERN_FRUIT_SEEDS;
     }
 }

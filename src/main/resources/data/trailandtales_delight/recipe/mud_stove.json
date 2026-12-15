@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:packed_mud"
-    },
-    "C": {
-      "item": "minecraft:campfire"
-    },
-    "W": {
-      "item": "trailandtales_delight:pottery_bowl"
-    }
+    "B": "minecraft:packed_mud",
+    "C": "minecraft:campfire",
+    "W": "trailandtales_delight:pottery_bowl"
   },
   "pattern": [
     "BBB",

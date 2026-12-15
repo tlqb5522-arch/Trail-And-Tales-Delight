@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "minecraft:wooden_shovel"
-    },
-    "W": {
-      "item": "trailandtales_delight:pottery_bowl"
-    },
-    "i": {
-      "item": "minecraft:brick"
-    }
+    "S": "minecraft:wooden_shovel",
+    "W": "trailandtales_delight:pottery_bowl",
+    "i": "minecraft:brick"
   },
   "pattern": [
     " S ",

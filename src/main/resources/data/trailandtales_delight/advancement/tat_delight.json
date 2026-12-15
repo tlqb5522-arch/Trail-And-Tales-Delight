@@ -1,8 +1,8 @@
 {
   "display": {
-    "background": "trailandtales_delight:textures/screen/advancement_background.png",
+    "background": "trailandtales_delight:screen/advancement_background",
     "icon": {
-      "item": "trailandtales_delight:pottery_cooking_pot"
+      "id": "trailandtales_delight:pottery_cooking_pot"
     },
     "title": {
       "translate": "advancements.tat_delight.title"
