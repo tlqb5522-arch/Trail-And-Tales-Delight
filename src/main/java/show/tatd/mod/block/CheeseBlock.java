@@ -50,7 +50,7 @@ public class CheeseBlock extends PieBlock {
         } else {
             level.removeBlock(pos, false);
         }
-        level.playSound(null, pos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.HONEY_BLOCK.stepSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
         return InteractionResult.SUCCESS;
     }
 
@@ -65,7 +65,7 @@ public class CheeseBlock extends PieBlock {
         Direction direction = player.getDirection().getOpposite();
         ItemUtils.spawnItemEntity(level, this.getPieSliceItem(), pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5,
                 direction.getStepX() * 0.15, 0.05, direction.getStepZ() * 0.15);
-        level.playSound(null, pos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.PLAYERS, 0.8F, 0.8F);
+        level.playSound(null, pos, SoundEvents.HONEY_BLOCK.stepSound().orElseThrow().value(), SoundSource.PLAYERS, 0.8F, 0.8F);
         player.awardStat(Stats.ITEM_USED.get(knife.getItem()));
         return InteractionResult.SUCCESS;
     }

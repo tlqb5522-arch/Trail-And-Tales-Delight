@@ -32,7 +32,7 @@ public class LanternFruitVineBlock extends TomatoBlock {
             level.playSound(null, pos, ModSounds.BLOCK_TOMATOES_PICK_TOMATOES.get(), SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
             if (level.getRandom().nextFloat() < 0.05F) {
                 popResource(level, pos, new ItemStack(ModItem.GOLDEN_LANTERN_FRUIT));
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
+                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
             }
             level.setBlock(pos, state.setValue(getAgeProperty(), 0), 2);
             return InteractionResult.SUCCESS;

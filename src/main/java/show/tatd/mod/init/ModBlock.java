@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
@@ -62,7 +61,7 @@ public class ModBlock {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.DIRT)
                     .strength(0.2F, 6.0F)
-                    .sound(SoundType.DECORATED_POT));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.DECORATED_POT));
 
     public static final Block MUD_STOVE = register("mud_stove",
             MudStoveBlock::new,
@@ -70,16 +69,16 @@ public class ModBlock {
                     .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)
                     .strength(2f, 5f)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.MUD));
+                    .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.MUD));
 
     //Crate
     public static final Block LANTERN_FRUIT_CRATE = register("lantern_fruit_crate",
             Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD));
 
     public static final Block PITCHER_TARO_CRATE = register("pitcher_taro_crate",
             Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD));
 
     //Basic Block
     public static final Block SNIFFER_EGGSHELL = register("sniffer_eggshell",

@@ -52,7 +52,7 @@ public class CurdBlock extends Block {
                 level.scheduleTick(pos, this, 600);
             } else {
                 level.setBlock(pos, ModBlock.CHEESE_WHEEL.defaultBlockState(), 2);
-                level.playSound(null, pos, SoundEvents.HONEY_BLOCK_STEP, SoundSource.BLOCKS, 0.5F, 1.0F);
+                level.playSound(null, pos, SoundEvents.HONEY_BLOCK.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 0.5F, 1.0F);
             }
         } else {
             level.setBlock(pos, state.setValue(AGE, 0), 2);
