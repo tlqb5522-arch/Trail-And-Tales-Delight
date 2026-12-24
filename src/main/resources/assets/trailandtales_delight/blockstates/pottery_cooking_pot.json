@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=east,support=tray": {
-      "model": "ftrailandtales_delight:block/pottery_cooking_pot_tray",
+      "model": "trailandtales_delight:block/pottery_cooking_pot_tray",
       "y": 90
     },
     "facing=north,support=handle": {
